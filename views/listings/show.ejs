@@ -1,0 +1,73 @@
+<% layout('layouts/boilerplate') %>
+
+<div class="container mt-5">
+  <div class="d-flex flex-column align-items-center">
+
+    <h2 class="mb-4 fw-bold">Listing Details</h2>
+
+    <div class="card text-center shadow-lg" style="width: 30rem;">
+      <img
+        src="<%= listing.image %>"
+        class="card-img-top"
+        style="height: 300px; object-fit: cover;"
+        alt="listing image"
+      />
+
+      <div class="card-body">
+        <h4 class="card-title"><%= listing.title %></h4>
+        <% if (listing.category) { %>
+          <span class="badge bg-secondary"><%= listing.category %></span>
+        <% } %>
+        <% if (listing.maxGuests) { %>
+          <span class="badge bg-info"><%= listing.maxGuests %> Guests Max</span>
+        <% } %>
+      </div>
+
+      <ul class="list-group list-group-flush fs-5">
+        <li class="list-group-item"><%= listing.description %></li>
+        <li class="list-group-item">
+          <strong>₹ <%= listing.price.toLocaleString('en-IN') %></strong> / night
+        </li>
+        <li class="list-group-item">
+          <i class="fa-solid fa-location-dot text-danger"></i> <%= listing.location %>
+        </li>
+        <li class="list-group-item">
+          <i class="fa-solid fa-earth-americas"></i> <%= listing.country %>
+        </li>
+        <% if (listing.owner) { %>
+          <li class="list-group-item text-muted">
+            <i class="fa-solid fa-user"></i> Listed by <strong><%= listing.owner.username %></strong>
+          </li>
+        <% } %>
+      </ul>
+    </div>
+
+    <% if (currentUser && listing.owner && currentUser._id.equals(listing.owner._id)) { %>
+    <div class="mt-4">
+      <a
+        href="/listings/<%= listing._id %>/edit"
+        class="btn btn-lg btn-dark me-3"
+      >
+        <i class="fa-solid fa-pen-to-square"></i> Edit Listing
+      </a>
+
+      <form
+        action="/listings/<%= listing._id %>?_method=DELETE"
+        method="POST"
+        class="d-inline"
+      >
+        <button class="btn btn-lg btn-danger">
+          <i class="fa-solid fa-trash"></i> Delete Listing
+        </button>
+      </form>
+    </div>
+    <% } %>
+
+    <div class="mt-3">
+      <a href="/listings" class="btn btn-outline-dark">
+        <i class="fa-solid fa-arrow-left"></i> Back to Listings
+      </a>
+    </div>
+
+  </div>
+</div>
